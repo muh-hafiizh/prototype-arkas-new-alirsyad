@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AkunKas – Panel Admin Akuntansi</title>
-<meta name="claude:search" content="Panel admin aplikasi akuntansi sekolah berwarna hijau, mirip aplikasi arus kas. Ada menu master, data akuntansi, transaksi, jurnal umum, kas dan bank, serta piutang (tagihan dan pembayaran), laporan laba rugi, neraca, dan buku besar. Data bisa ditambah, diubah, dan dihapus.">
+<meta name="claude:search" content="Panel admin aplikasi akuntansi sekolah berwarna hijau, mirip aplikasi arus kas. Ada menu master, data akuntansi, transaksi, jurnal umum, kas dan bank, serta daftar akun dan sub akun, piutang (tagihan dan pembayaran), laporan laba rugi, neraca, dan buku besar. Data bisa ditambah, diubah, dan dihapus.">
 <style>
 :root{--g:#0a8a0a;--g2:#13a313;--bg:#f4f6f4;--c:#fff;--t:#222;--m:#667;--b:#dde3dd;--blue:#1b9bd1;--or:#f26522;--am:#f7941d;--tl:#17b6c9;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -63,7 +63,7 @@ siswa:{t:'Siswa',i:'🧑‍🎓',d:'Data siswa: NIS, nama, jenis kelamin dan kel
 karyawan:{t:'Karyawan',i:'👨‍🏫',d:'Data guru dan karyawan unit sekolah.',c:[['nama','Nama'],['jk','Jenis Kelamin','select',['Laki-Laki','Perempuan']],['tl','Tempat Lahir'],['tgl','Tanggal Lahir','date'],['alamat','Alamat'],['posisi','Posisi','select',['Guru','Karyawan','Satpam','Petugas K5','Guru GPK']],['sp','Status Posisi','select',['Tetap','Tidak Tetap','Percobaan']],['telp','No. Telepon'],['nikah','Status Pernikahan','select',['Sudah Menikah','Belum Menikah']],['pend','Strata Pendidikan','select',['SMA/Sederajat','SMK/Sederajat','S1','S2','Ponpes']],['unit','Unit','select',['RQ','SD','SMP','SMK']],['status','Status','select',['Aktif','Nonaktif']]]},
 pengajuan:{t:'Pengajuan',i:'💵',d:'Nilai pengajuan anggaran bulan berjalan per pos.',c:[['bulan','Bulan','month'],['akun','Pos / Akun',AK],['jumlah','Jumlah','number']]},
 rkas:{t:'RKAS',i:'📋',d:'Rencana Kegiatan dan Anggaran Sekolah.',c:[['kode','Kode'],['kegiatan','Kegiatan'],['akun','Akun',AK],['anggaran','Anggaran','number']]},
-coa:{t:'Daftar Rekening Perkiraan',i:'📒',d:'Daftar akun (chart of accounts).',c:[['kode','Kode'],['nama','Nama Akun'],['tipe','Tipe','select',TIPE]]},
+coa:{t:'Data Akun & Sub Akun',i:'📒',d:'Daftar akun utama dan sub akun (chart of accounts). Sub akun otomatis mengikuti tipe akun induknya. Transaksi hanya bisa memilih akun paling bawah.',c:[['kode','Kode'],['nama','Nama Akun'],['tipe','Tipe','select',TIPE],['induk','Akun Induk','ind']]},
 alamat:{t:'Data Nama Alamat',i:'🪪',d:'Pelanggan, pemasok, donatur dan relasi.',c:[['nama','Nama'],['jenis','Jenis','select',['Pelanggan','Pemasok','Donatur','Lainnya']],['alamat','Alamat'],['telp','Telepon']]},
 rekening:{t:'Data Rekening',i:'🏦',d:'Rekening kas dan bank.',c:[['bank','Bank / Kas'],['no','No. Rekening'],['an','Atas Nama'],['akun','Akun',AK]]},
 matauang:{t:'Data Mata Uang',i:'💱',d:'Mata uang dan kurs.',c:[['kode','Kode'],['nama','Nama'],['kurs','Kurs','number']]},
@@ -89,7 +89,7 @@ const seed={identitas:[{nama:'SMK Informatika Al-Irsyad Al-Islamiyyah',alamat:'J
 siswa:[{nis:'2627001',nama:'Ahmad Fauzi',jk:'Laki-Laki',kelas:'X PPLG 1'},{nis:'2627002',nama:'Siti Aisyah',jk:'Perempuan',kelas:'X PPLG 1'}],
 karyawan:[{nama:'Siti Maryam',jk:'Perempuan',tl:'Surabaya',tgl:'1975-07-15',alamat:'Jl. Pekalangan Tengah, Kota Cirebon',posisi:'Guru',sp:'Tetap',telp:'087829742140',nikah:'Sudah Menikah',pend:'Ponpes',unit:'RQ',status:'Aktif'},{nama:'Kuswati',jk:'Perempuan',tl:'Cirebon',tgl:'1977-02-19',alamat:'Harjamukti Kesambi, Cirebon',posisi:'Karyawan',sp:'Tetap',telp:'0895374589231',nikah:'Sudah Menikah',pend:'SMA/Sederajat',unit:'SMP',status:'Aktif'}],
 pengajuan:[{bulan:'2026-12',akun:'5-102',jumlah:5000000}],rkas:[{kode:'R-01',kegiatan:'Pengadaan ATK',akun:'5-102',anggaran:12000000}],
-coa:[['1-101','Kas Tunai','Aset'],['1-102','Bank','Aset'],['1-201','Piutang SPP','Aset'],['2-101','Utang Usaha','Kewajiban'],['3-101','Modal / Dana Yayasan','Ekuitas'],['4-101','Pendapatan SPP','Pendapatan'],['4-102','Pendapatan Dana Pembangunan','Pendapatan'],['5-101','Beban Gaji','Beban'],['5-102','Beban Operasional','Beban']].map(a=>({kode:a[0],nama:a[1],tipe:a[2]})),
+coa:[['1-100','Kas & Bank','Aset',''],['1-101','Kas Tunai','Aset','1-100'],['1-102','Bank','Aset','1-100'],['1-200','Piutang','Aset',''],['1-201','Piutang SPP','Aset','1-200'],['2-101','Utang Usaha','Kewajiban',''],['3-101','Modal / Dana Yayasan','Ekuitas',''],['4-100','Pendapatan Sekolah','Pendapatan',''],['4-101','Pendapatan SPP','Pendapatan','4-100'],['4-102','Pendapatan Dana Pembangunan','Pendapatan','4-100'],['5-100','Beban Sekolah','Beban',''],['5-101','Beban Gaji','Beban','5-100'],['5-102','Beban Operasional','Beban','5-100']].map(a=>({kode:a[0],nama:a[1],tipe:a[2],induk:a[3]})),
 alamat:[{nama:'CV Maju Jaya',jenis:'Pemasok',alamat:'Cirebon',telp:'0231-000000'}],rekening:[{bank:'Kas Sekolah',no:'-',an:'Bendahara',akun:'1-101'},{bank:'Bank Syariah',no:'1234567890',an:'Sekolah',akun:'1-102'}],
 matauang:[{kode:'IDR',nama:'Rupiah',kurs:1}],proyek:[],departemen:[{kode:'D-01',nama:'Tata Usaha'}],pajak:[{nama:'PPh 21',tarif:5}],hartatetap:[{nama:'Laptop Lab 1',tgl:'2026-07-20',nilai:6500000,umur:4}],gudang:[{kode:'G-01',nama:'Gudang Utama',lokasi:'Gedung A'}],
 terima:[{tgl:'2026-12-01',no:'TR-001',akun:'4-101',dari:'Ahmad Fauzi',jumlah:350000,ket:'SPP Desember'},{tgl:'2026-12-02',no:'TR-002',akun:'4-101',dari:'Siti Aisyah',jumlah:350000,ket:'SPP Desember'}],
@@ -114,6 +114,9 @@ $('#mn').innerHTML=k==='home'?home():M[k]?crud(k):R[k]?report(k):home();scrollTo
 // ===== keuangan =====
 const akunNama=k=>{const a=D.coa.find(x=>x.kode===k);return a?k+' – '+a.nama:k||'-'};
 const KAS='1-101';
+const kids=(k,n=0)=>{const r=[k];if(n<6)D.coa.filter(a=>a.induk===k&&a.kode!==k).forEach(a=>r.push(...kids(a.kode,n+1)));return r};
+const lvl=k=>{let n=0,a=D.coa.find(x=>x.kode===k);while(a&&a.induk&&n<6){n++;a=D.coa.find(x=>x.kode===a.induk)}return n};
+const anInd=k=>'\u00a0\u00a0\u00a0'.repeat(lvl(k))+akunNama(k);
 function entries(){const e=[];
 D.terima.forEach(x=>e.push({tgl:x.tgl,ref:x.no,ket:x.ket,d:KAS,k:x.akun,j:+x.jumlah}));
 D.keluar.forEach(x=>e.push({tgl:x.tgl,ref:x.no,ket:x.ket,d:x.akun,k:KAS,j:+x.jumlah}));
@@ -126,7 +129,7 @@ D.bayarpiutang.forEach(x=>{const p=D.piutang.find(t=>t.no===x.no);e.push({tgl:x.
 return e.sort((a,b)=>(a.tgl||'').localeCompare(b.tgl||''))}
 function saldo(p){const m={};D.coa.forEach(a=>m[a.kode]={a,d:0,k:0});
 entries().filter(e=>(!p[0]||e.tgl>=p[0])&&(!p[1]||e.tgl<=p[1])).forEach(e=>{(m[e.d]=m[e.d]||{a:{kode:e.d,nama:'?',tipe:'Aset'},d:0,k:0}).d+=e.j;(m[e.k]=m[e.k]||{a:{kode:e.k,nama:'?',tipe:'Aset'},d:0,k:0}).k+=e.j});
-return Object.values(m).map(x=>({...x,s:['Aset','Beban'].includes(x.a.tipe)?x.d-x.k:x.k-x.d}))}
+const L=Object.values(m).map(x=>({...x,s:['Aset','Beban'].includes(x.a.tipe)?x.d-x.k:x.k-x.d}));L.forEach(x=>{x.tot=L.filter(y=>kids(x.a.kode).includes(y.a.kode)).reduce((a,y)=>a+y.s,0)});return L.sort((a,b)=>a.a.kode.localeCompare(b.a.kode))}
 function home(){const s=saldo([]),sum=t=>s.filter(x=>x.a.tipe===t).reduce((a,x)=>a+x.s,0);
 const kas=s.filter(x=>['1-101','1-102'].includes(x.a.kode)).reduce((a,x)=>a+x.s,0);
 const cards=[['Saldo Kas & Bank',rp(kas)],['Total Pendapatan',rp(sum('Pendapatan'))],['Total Beban',rp(sum('Beban'))],['Laba / Rugi',rp(sum('Pendapatan')-sum('Beban'))],['Sisa Piutang',rp(D.piutang.reduce((a,x)=>a+ +x.jumlah,0)-D.bayarpiutang.reduce((a,x)=>a+ +x.jumlah,0))],['Jumlah Siswa',D.siswa.length],['Guru & Karyawan',D.karyawan.length]];
@@ -135,28 +138,30 @@ return `<div class="ttl">🏠 BERANDA</div><div class="stats">${cards.map(c=>`<d
 <div class="card"><div class="tiles">${tl.map(k=>{const o=M[k]||{i:'📊',t:R[k][0],d:R[k][1]};return `<div class="tile" onclick="go('${k}')"><span>${o.i}</span><div><b>${o.t}</b><p>${o.d}</p></div></div>`}).join('')}</div></div>`}
 // ===== CRUD =====
 let q='';
-function cell(c,v){if(c[2]==='number')return rp(v);if(c[2]===AK)return esc(akunNama(v));
+function cell(c,v,r){if(c[2]==='ind')return v?esc(akunNama(v)):'<i style="color:var(--m)">Akun Utama</i>';if(c[0]==='nama'&&r&&r.tipe)return '\u00a0\u00a0\u00a0\u00a0'.repeat(lvl(r.kode))+(r.induk?'\u21b3 '+esc(v):'<b>'+esc(v)+'</b>');if(c[2]==='number')return rp(v);if(c[2]===AK)return esc(akunNama(v));
 if(c[0]==='posisi'||c[0]==='status'||c[0]==='st')return `<span class="pill">${esc(v)}</span>`;return esc(v)}
-function crud(k){const m=M[k],rows=D[k].map((r,i)=>[r,i]).filter(([r])=>JSON.stringify(r).toLowerCase().includes(q.toLowerCase()));
+function crud(k){const m=M[k];let rows=D[k].map((r,i)=>[r,i]);if(k==='coa'){const o=[],walk=(p,n)=>rows.filter(([r])=>(r.induk||'')===p).sort((a,b)=>a[0].kode.localeCompare(b[0].kode)).forEach(x=>{o.push(x);if(n<6)walk(x[0].kode,n+1)});walk('',0);rows=o}rows=rows.filter(([r])=>JSON.stringify(r).toLowerCase().includes(q.toLowerCase()));
 const nums=m.c.filter(c=>c[2]==='number'&&!['kurs','tarif','umur'].includes(c[0]));
 return `<div class="ttl">${m.i} ${m.t.toUpperCase()}</div><p style="color:var(--m);margin-top:0">${m.d}</p>
 <div class="bar"><button onclick="form('${k}')">＋ Tambah</button><input placeholder="Cari…" value="${esc(q)}" oninput="q=this.value;render2('${k}',this)"><span style="color:var(--m)">${rows.length} data</span></div>
-<div class="tw"><table><thead><tr><th>#</th>${m.c.map(c=>`<th class="${c[2]==='number'?'n':''}">${c[1]}</th>`).join('')}<th>Aksi</th></tr></thead><tbody>${rows.map(([r,i],n)=>`<tr><td>${n+1}</td>${m.c.map(c=>`<td class="${c[2]==='number'?'n':''}">${cell(c,r[c[0]])}</td>`).join('')}<td style="white-space:nowrap"><button class="sm s" onclick="form('${k}',${i})">Ubah</button> <button class="sm d" onclick="del('${k}',${i})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="${m.c.length+2}" style="text-align:center;color:var(--m)">Belum ada data</td></tr>`}</tbody>
+<div class="tw"><table><thead><tr><th>#</th>${m.c.map(c=>`<th class="${c[2]==='number'?'n':''}">${c[1]}</th>`).join('')}<th>Aksi</th></tr></thead><tbody>${rows.map(([r,i],n)=>`<tr><td>${n+1}</td>${m.c.map(c=>`<td class="${c[2]==='number'?'n':''}">${cell(c,r[c[0]],r)}</td>`).join('')}<td style="white-space:nowrap"><button class="sm s" onclick="form('${k}',${i})">Ubah</button> <button class="sm d" onclick="del('${k}',${i})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="${m.c.length+2}" style="text-align:center;color:var(--m)">Belum ada data</td></tr>`}</tbody>
 ${nums.length?`<tfoot><tr><td colspan="${1+m.c.findIndex(c=>c===nums[0])}">Total</td>${m.c.slice(m.c.findIndex(c=>c===nums[0])).map(c=>`<td class="n">${nums.includes(c)?rp(rows.reduce((a,[r])=>a+(+r[c[0]]||0),0)):''}</td>`).join('')}<td></td></tr></tfoot>`:''}</table></div>`}
 function render2(k,el){const p=el.selectionStart;render();const i=$('.bar input');i.focus();i.setSelectionRange(p,p)}
 function form(k,i){const m=M[k],r=i==null?{}:D[k][i];
 $('#bx').innerHTML=`<h3>${i==null?'Tambah':'Ubah'} ${m.t}</h3><div id="ff">${m.c.map(c=>{let v=r[c[0]]??(c[2]==='date'?today():'');let inp;
 if(c[2]==='select')inp=`<select name="${c[0]}">${c[3].map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`;
+else if(c[2]==='ind')inp=`<select name="induk"><option value="">(Akun Utama)</option>${D.coa.filter(a=>!r.kode||!kids(r.kode).includes(a.kode)).map(a=>`<option value="${a.kode}" ${a.kode==v?'selected':''}>${a.kode} \u2013 ${esc(a.nama)}</option>`).join('')}</select>`;
 else if(c[2]==='pt')inp=`<select name="${c[0]}">${D.piutang.map(p=>`<option value="${esc(p.no)}" ${p.no==v?'selected':''}>${esc(p.no)} – ${esc(p.nama)}</option>`).join('')||'<option value="">(belum ada tagihan)</option>'}</select>`;
-else if(c[2]===AK)inp=`<select name="${c[0]}">${D.coa.map(a=>`<option value="${a.kode}" ${a.kode==v?'selected':''}>${a.kode} – ${esc(a.nama)}</option>`).join('')}</select>`;
+else if(c[2]===AK)inp=`<select name="${c[0]}">${D.coa.filter(a=>!D.coa.some(b=>b.induk===a.kode)||a.kode===v).map(a=>`<option value="${a.kode}" ${a.kode==v?'selected':''}>${a.kode} – ${esc(a.nama)}</option>`).join('')}</select>`;
 else inp=`<input name="${c[0]}" type="${c[2]||'text'}" value="${esc(v)}">`;return `<div class="f"><label>${c[1]}</label>${inp}</div>`}).join('')}</div>
 <div class="acts"><button class="s" onclick="closeD()">Batal</button><button onclick="simpan('${k}',${i==null?'null':i})">Simpan</button></div>`;$('#dlg').classList.add('on')}
 function simpan(k,i){const o={};document.querySelectorAll('#ff [name]').forEach(e=>o[e.name]=e.type==='number'?+e.value:e.value);
 if(k==='jurnal'&&o.d===o.k)return alert2('Akun debit dan kredit tidak boleh sama.');
 if(k==='bayarpiutang'){const p=D.piutang.find(x=>x.no===o.no);if(!p)return alert2('Pilih tagihan piutang terlebih dahulu.');const pd=D.bayarpiutang.filter((x,j)=>x.no===o.no&&j!==i).reduce((a,x)=>a+ +x.jumlah,0);if(o.jumlah>p.jumlah-pd)return alert2('Pembayaran melebihi sisa piutang ('+rp(p.jumlah-pd)+').')}
+if(k==='coa'){if(!o.kode||!o.nama)return alert2('Kode dan nama akun wajib diisi.');if(D.coa.some((a,j)=>a.kode===o.kode&&j!==i))return alert2('Kode akun sudah dipakai.');if(i!=null&&D.coa[i].kode!==o.kode)return alert2('Kode akun tidak dapat diubah. Buat akun baru dengan kode yang diinginkan.');if(o.induk){if(o.induk===o.kode||(i!=null&&kids(o.kode).includes(o.induk)))return alert2('Akun induk tidak valid.');const p=D.coa.find(a=>a.kode===o.induk);if(p)o.tipe=p.tipe}}
 if(!Object.values(o).some(v=>v!==''&&v!==0))return;
 i==null?D[k].push(o):D[k][i]=o;save();closeD();render()}
-function del(k,i){$('#bx').innerHTML=`<h3>Hapus data?</h3><p>Data yang dihapus tidak dapat dikembalikan.</p><div class="acts"><button class="s" onclick="closeD()">Batal</button><button class="d" onclick="D['${k}'].splice(${i},1);save();closeD();render()">Hapus</button></div>`;$('#dlg').classList.add('on')}
+function del(k,i){if(k==='coa'){const c=D.coa[i];if(D.coa.some(a=>a.induk===c.kode))return alert2('Akun ini punya sub akun. Hapus atau pindahkan sub akunnya terlebih dahulu.');if(entries().some(e=>e.d===c.kode||e.k===c.kode))return alert2('Akun ini sudah dipakai pada transaksi sehingga tidak dapat dihapus.')}$('#bx').innerHTML=`<h3>Hapus data?</h3><p>Data yang dihapus tidak dapat dikembalikan.</p><div class="acts"><button class="s" onclick="closeD()">Batal</button><button class="d" onclick="D['${k}'].splice(${i},1);save();closeD();render()">Hapus</button></div>`;$('#dlg').classList.add('on')}
 function alert2(t){$('#bx').innerHTML=`<p>${t}</p><div class="acts"><button onclick="closeD()">OK</button></div>`;$('#dlg').classList.add('on')}
 const closeD=()=>$('#dlg').classList.remove('on');
 // ===== laporan =====
@@ -171,14 +176,14 @@ b=T(['Tanggal','No. Bukti','Akun','Keterangan','Jumlah'],src.map(x=>tr([x.tgl,x.
 else if(k==='evaluasi'){const m={};E.forEach(e=>{const b=(e.tgl||'').slice(0,7);m[b]=m[b]||{i:0,o:0};if(e.d===KAS&&e.k!==KAS)m[b].i+=e.j;if(e.k===KAS&&e.d!==KAS)m[b].o+=e.j});
 b=T(['Bulan','Kas Masuk','Kas Keluar','Selisih'],Object.keys(m).sort().map(x=>tr([x,m[x].i,m[x].o,m[x].i-m[x].o])))}
 else if(k==='ajuan'){b=T(['Bulan','Pos','Ajuan','Realisasi','Sisa'],D.pengajuan.map(p=>{const r=E.filter(e=>e.d===p.akun&&(e.tgl||'').slice(0,7)===p.bulan).reduce((a,e)=>a+e.j,0);return tr([p.bulan,akunNama(p.akun),+p.jumlah,r,p.jumlah-r])}))}
-else if(k==='lr'){const sec=t=>S.filter(x=>x.a.tipe===t&&x.s).map(x=>tr([akunNama(x.a.kode),x.s]));const p=S.filter(x=>x.a.tipe==='Pendapatan').reduce((a,x)=>a+x.s,0),bb=S.filter(x=>x.a.tipe==='Beban').reduce((a,x)=>a+x.s,0);
+else if(k==='lr'){const sec=t=>S.filter(x=>x.a.tipe===t&&x.tot).map(x=>tr([anInd(x.a.kode),x.tot]));const p=S.filter(x=>x.a.tipe==='Pendapatan').reduce((a,x)=>a+x.s,0),bb=S.filter(x=>x.a.tipe==='Beban').reduce((a,x)=>a+x.s,0);
 b=T(['Keterangan','Jumlah'],[`<tr><td colspan="2"><b>PENDAPATAN</b></td></tr>`,...sec('Pendapatan'),tr(['Total Pendapatan',p]),`<tr><td colspan="2"><b>BEBAN</b></td></tr>`,...sec('Beban'),tr(['Total Beban',bb])],`<tr><td>${p-bb>=0?'LABA':'RUGI'} BERSIH</td><td class="n">${rp(p-bb)}</td></tr>`)}
-else if(k==='neraca'){const sec=t=>S.filter(x=>x.a.tipe===t&&x.s).map(x=>tr([akunNama(x.a.kode),x.s])),sm=t=>S.filter(x=>x.a.tipe===t).reduce((a,x)=>a+x.s,0),lb=sm('Pendapatan')-sm('Beban');
+else if(k==='neraca'){const sec=t=>S.filter(x=>x.a.tipe===t&&x.tot).map(x=>tr([anInd(x.a.kode),x.tot])),sm=t=>S.filter(x=>x.a.tipe===t).reduce((a,x)=>a+x.s,0),lb=sm('Pendapatan')-sm('Beban');
 b=T(['Keterangan','Jumlah'],[`<tr><td colspan="2"><b>ASET</b></td></tr>`,...sec('Aset'),tr(['Total Aset',sm('Aset')]),`<tr><td colspan="2"><b>KEWAJIBAN</b></td></tr>`,...sec('Kewajiban'),`<tr><td colspan="2"><b>EKUITAS</b></td></tr>`,...sec('Ekuitas'),tr(['Laba (Rugi) Berjalan',lb])],`<tr><td>Total Kewajiban + Ekuitas</td><td class="n">${rp(sm('Kewajiban')+sm('Ekuitas')+lb)}</td></tr><tr><td>Status</td><td class="n">${sm('Aset')===sm('Kewajiban')+sm('Ekuitas')+lb?'Seimbang ✔':'Tidak seimbang, selisih '+rp(sm('Aset')-sm('Kewajiban')-sm('Ekuitas')-lb)}</td></tr>`)}
-else if(k==='saldo'){let d=0,kr=0;const rows=S.filter(x=>x.d||x.k).map(x=>{const dd=x.s>=0===['Aset','Beban'].includes(x.a.tipe)?Math.abs(x.s):0,kk=x.s>=0!==['Aset','Beban'].includes(x.a.tipe)?Math.abs(x.s):0;d+=dd;kr+=kk;return tr([akunNama(x.a.kode),dd,kk])});
+else if(k==='saldo'){let d=0,kr=0;const rows=S.filter(x=>x.d||x.k).map(x=>{const dd=x.s>=0===['Aset','Beban'].includes(x.a.tipe)?Math.abs(x.s):0,kk=x.s>=0!==['Aset','Beban'].includes(x.a.tipe)?Math.abs(x.s):0;d+=dd;kr+=kk;return tr([anInd(x.a.kode),dd,kk])});
 b=T(['Akun','Debit','Kredit'],rows,`<tr><td>Total ${d===kr?'(Seimbang ✔)':'(Tidak seimbang)'}</td><td class="n">${rp(d)}</td><td class="n">${rp(kr)}</td></tr>`)}
 else if(k==='bb'){let s=0;const n=['Aset','Beban'].includes((D.coa.find(a=>a.kode===bbk)||{}).tipe)?1:-1;
-b=`<div class="bar">Akun: <select onchange="bbk=this.value;render()">${D.coa.map(a=>`<option value="${a.kode}" ${a.kode===bbk?'selected':''}>${a.kode} – ${esc(a.nama)}</option>`).join('')}</select></div>`+T(['Tanggal','Ref','Keterangan','Debit','Kredit','Saldo'],E.filter(e=>e.d===bbk||e.k===bbk).map(e=>{const d=e.d===bbk?e.j:0,kr=e.k===bbk?e.j:0;s+=(d-kr)*n;return tr([e.tgl,e.ref,e.ket,d,kr,s])}))}
+b=`<div class="bar">Akun: <select onchange="bbk=this.value;render()">${D.coa.map(a=>`<option value="${a.kode}" ${a.kode===bbk?'selected':''}>${a.kode} – ${esc(a.nama)}</option>`).join('')}</select></div>`+T(['Tanggal','Ref','Keterangan','Debit','Kredit','Saldo'],E.filter(e=>kids(bbk).includes(e.d)||kids(bbk).includes(e.k)).map(e=>{const d=kids(bbk).includes(e.d)?e.j:0,kr=kids(bbk).includes(e.k)?e.j:0;s+=(d-kr)*n;return tr([e.tgl,e.ref,e.ket,d,kr,s])}))}
 else if(k==='kas'){const i=E.filter(e=>e.d===KAS&&e.k!==KAS),o=E.filter(e=>e.k===KAS&&e.d!==KAS),a=i.reduce((x,e)=>x+e.j,0),c=o.reduce((x,e)=>x+e.j,0);
 b=T(['Arus Kas','Jumlah'],[`<tr><td colspan="2"><b>KAS MASUK</b></td></tr>`,...i.map(e=>tr([e.tgl+' · '+e.ket,e.j])),tr(['Total Kas Masuk',a]),`<tr><td colspan="2"><b>KAS KELUAR</b></td></tr>`,...o.map(e=>tr([e.tgl+' · '+e.ket,e.j])),tr(['Total Kas Keluar',c])],`<tr><td>Kenaikan (Penurunan) Kas</td><td class="n">${rp(a-c)}</td></tr>`)}
 else if(k==='lappiutang'){const td=today(),P=D.piutang.filter(p=>(!per[0]||p.tgl>=per[0])&&(!per[1]||p.tgl<=per[1])).map(p=>{const bay=D.bayarpiutang.filter(x=>x.no===p.no).reduce((a,x)=>a+ +x.jumlah,0),sisa=p.jumlah-bay,late=p.jt&&sisa>0?Math.floor((new Date(td)-new Date(p.jt))/864e5):0;return{p,bay,sisa,late}});
